@@ -1,4 +1,4 @@
-# Parcial 3 — CampusAlerta
+# Parcial 3 — Campus UAO (Reporte de hallazgos)
 
 Aplicación móvil en Ionic + React + Capacitor para reportar puntos del campus que requieren atención, integrando autenticación y persistencia en Supabase, mapa interactivo con Leaflet, sensores nativos (GPS y acelerómetro) y datos meteorológicos y de elevación desde Open-Meteo.
 
@@ -12,6 +12,15 @@ Aplicación móvil en Ionic + React + Capacitor para reportar puntos del campus 
   2. Lectura del acelerómetro durante 3 segundos mostrando `x`, `y`, `z` en vivo y guardando la última muestra válida.
   3. Selección de categoría (`Obstáculo`, `Infraestructura`, `Otro`) y descripción breve.
 - **Persistencia y manejo de errores**: guarda en la tabla `public.reportes` solo cuando todos los datos están completos y ofrece reintento ante fallos de permiso GPS, Open-Meteo o Supabase.
+
+## Capturas de pantalla
+
+<p align="center">
+  <img src="docs/images/1-login.jpg" alt="Inicio de sesión y registro" width="23%" />
+  <img src="docs/images/2.jpg" alt="Mapa, ubicación y clima" width="23%" />
+  <img src="docs/images/3.jpg" alt="Acelerómetro y descripción del hallazgo" width="23%" />
+  <img src="docs/images/4.jpg" alt="Reporte guardado en el mapa" width="23%" />
+</p>
 
 ## Configuración
 
