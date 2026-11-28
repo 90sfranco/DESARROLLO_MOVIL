@@ -1,10 +1,10 @@
 apply plugin: 'com.android.application'
 
 android {
-    namespace = "com.franco.parcial2"
+    namespace = "com.franco.parcial3"
     compileSdk = rootProject.ext.compileSdkVersion
     defaultConfig {
-        applicationId "com.franco.parcial2"
+        applicationId "com.franco.parcial3"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode 1

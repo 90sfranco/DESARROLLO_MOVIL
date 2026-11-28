@@ -1,69 +1,45 @@
-# Parcial 2 · Misiones
+# Parcial 3 — CampusAlerta
 
-App Ionic + React en la que cada usuario se registra o inicia sesión con Firebase, completa tres misiones y consulta su progreso y ranking.
+Aplicación móvil en Ionic + React + Capacitor para reportar puntos del campus que requieren atención, integrando autenticación y persistencia en Supabase, mapa interactivo con Leaflet, sensores nativos (GPS y acelerómetro) y datos meteorológicos y de elevación desde Open-Meteo.
 
-## Capturas de pantalla
+## Funcionalidades
 
-| Misiones completadas                                                                                                 | Resultados y ranking                                                                                                             | Notificaciones locales                                                                                              |
-| -------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
-| <img src="docs/images/misiones-completadas.jpeg" alt="Misiones de movimiento y permanencia completadas" width="260"> | <img src="docs/images/resultados-ranking.jpeg" alt="Resultados con 120 puntos, tres misiones completadas y ranking" width="260"> | <img src="docs/images/notificaciones.jpeg" alt="Avisos de misión completada y de una misión pendiente" width="260"> |
+- **Autenticación con Supabase**: inicio de sesión y registro de usuarios con correo y contraseña.
+- **Mapa interactivo con Leaflet**: carga los reportes guardados desde Supabase, muestra marcadores por categoría con popup de detalle (categoría, descripción, fecha, temperatura, humedad y elevación) y un marcador temporal al pulsar **Ubicarme**.
+- **Consumo de Open-Meteo**: consulta temperatura (`current.temperature_2m`), humedad relativa (`current.relative_humidity_2m`) y elevación (`/v1/elevation`) cada vez que se captura la ubicación.
+- **Captura de reporte en 3 pasos**:
+  1. Ubicación actual + clima y elevación.
+  2. Lectura del acelerómetro durante 3 segundos mostrando `x`, `y`, `z` en vivo y guardando la última muestra válida.
+  3. Selección de categoría (`Obstáculo`, `Infraestructura`, `Otro`) y descripción breve.
+- **Persistencia y manejo de errores**: guarda en la tabla `public.reportes` solo cuando todos los datos están completos y ofrece reintento ante fallos de permiso GPS, Open-Meteo o Supabase.
 
-## Requisitos
+## Configuración
 
-- Git.
-- Node.js 22 o superior y npm.
-- Conexión a internet para registrarse, iniciar sesión y sincronizar los resultados.
-- Para las misiones nativas: teléfono Android con cámara, ubicación precisa, acelerómetro y vibrador, con depuración USB habilitada. Para compilar: JDK 21 y Android SDK 36.
+1. Instalar dependencias:
+   ```bash
+   npm install
+   ```
 
-## Instalación y ejecución
+2. Crear `.env` a partir de `.env.example` con las credenciales públicas del proyecto de Supabase:
+   ```env
+   VITE_SUPABASE_URL=https://tu-proyecto.supabase.co
+   VITE_SUPABASE_KEY=sb_publishable_tu_clave_publica
+   ```
 
-Clona el repositorio y selecciona la rama del parcial:
+3. Ejecutar el esquema SQL en Supabase usando [supabase/schema.sql](supabase/schema.sql).
 
-```bash
-git clone https://github.com/90sfranco/DESARROLLO_MOVIL.git
-cd DESARROLLO_MOVIL
-git switch parcial-2-john-franco
-npm ci
-```
+## Ejecución
 
-Para ejecutar en el navegador:
-
-```bash
-npm run dev
-```
-
-Abre la dirección local que muestre Vite y crea una cuenta o inicia sesión. La conexión con Firebase ya está configurada.
-
-Al cambiar de rama, ejecuta otra vez `npm ci` antes de iniciar la app.
-
-## Android
-
-Después de instalar las dependencias, conecta el teléfono por USB, habilita la depuración USB y acepta la autorización del equipo en el teléfono. Desde la raíz del proyecto:
-
-```bash
-adb devices
-npm run build
-npx cap sync android
-npx cap run android
-```
-
-`ANDROID_SDK_ROOT` debe apuntar al SDK instalado. También puedes abrir el proyecto nativo con `npx cap open android`.
-
-## Uso
-
-1. Crea una cuenta o inicia sesión con correo y contraseña.
-2. Activa las notificaciones y acepta el permiso en Android. El mismo botón permite desactivar los avisos de la app.
-3. **Evidencia:** toma una foto y confirma la captura. La misión se completa después de guardar el archivo en el almacenamiento privado de la app.
-4. **Movimiento real:** inicia el recorrido al aire libre, permite la ubicación precisa y aléjate 50 metros del punto inicial. Se usa la distancia geográfica al origen, no la suma de pasos. Las lecturas con precisión peor que 20 metros se descartan.
-5. **Permanencia activa:** tras completar el recorrido, inicia la misión y mantén el teléfono quieto durante 10 segundos. Si se mueve o se interrumpen las lecturas del acelerómetro, el contador se reinicia. Al completarse se solicita una vibración.
-6. Consulta **Resultados y ranking** para ver puntos, misiones y estado general.
-
-Cada misión entrega 40 puntos una única vez, hasta un máximo de 120.
-
-## Datos y ranking
-
-El ranking compara al usuario actual con los cuatro mejores participantes disponibles, ordenados por puntos. Los empates se resuelven por identificador. Si hay menos de cinco participantes, muestra los disponibles e indica cuántos faltan. Cada participante necesita una cuenta real y haber ingresado a esta app para publicar su puntuación.
-
-Los puntos se calculan a partir de las misiones completadas. La sincronización combina el progreso local y remoto mediante una transacción para conservar avances y evitar duplicados. Si no hay conexión, las misiones se guardan en local y aparece el envío pendiente. Al recuperar conexión o pulsar **Sincronizar puntos**, se reintenta el envío. El acceso inicial requiere conexión con Firebase.
-
-En el navegador se pueden revisar el registro, el inicio de sesión, el progreso y los resultados. La captura web depende del selector de cámara del navegador. Las notificaciones locales y la comprobación de todos los sensores deben realizarse en Android.
+- Desarrollo web:
+  ```bash
+  npm run dev
+  ```
+- Compilación de producción:
+  ```bash
+  npm run build
+  ```
+- Ejecución en dispositivo Android conectado por cable USB (con depuración USB activada y autorizada):
+  ```bash
+  adb devices
+  npm run build && npx cap sync android && npx cap run android
+  ```
